@@ -30,6 +30,36 @@ document.getElementById("year").textContent = new Date().getFullYear();
 
 const form = document.getElementById("enquiry-form");
 const status = document.getElementById("form-status");
+const nameInput = document.getElementById("name");
+const phoneInput = document.getElementById("phone");
+const nameError = document.getElementById("name-error");
+const phoneError = document.getElementById("phone-error");
+
+nameInput.addEventListener("input", () => {
+  const hasNumber = [...nameInput.value].some(char => char >= "0" && char <= "9");
+  const showError = nameInput.value.length > 0 && hasNumber;
+  nameInput.setCustomValidity(showError ? "Please enter a name using letters and spaces only." : "");
+  nameError.textContent = showError ? "Please use letters and spaces only." : "";
+  nameInput.setAttribute("aria-invalid", String(showError));
+});
+
+phoneInput.addEventListener("input", () => {
+  phoneInput.value = phoneInput.value.replace(/\\D/g, "").slice(0, 10);
+  const showError = phoneInput.value.length > 0 && phoneInput.value.length !== 10;
+  phoneInput.setCustomValidity(showError ? "Please enter exactly 10 digits." : "");
+  phoneError.textContent = showError ? "Please enter exactly 10 digits." : "";
+  phoneInput.setAttribute("aria-invalid", String(showError));
+});
+
+form.addEventListener("reset", () => {
+  nameInput.setCustomValidity("");
+  phoneInput.setCustomValidity("");
+  nameError.textContent = "";
+  phoneError.textContent = "";
+  nameInput.setAttribute("aria-invalid", "false");
+  phoneInput.setAttribute("aria-invalid", "false");
+});
+
 form.addEventListener("submit", async event => {
   event.preventDefault();
   const button = form.querySelector('button[type="submit"]');
@@ -40,6 +70,7 @@ form.addEventListener("submit", async event => {
   status.textContent = "Submitting your enquiry securely…";
 
   const data = Object.fromEntries(new FormData(form).entries());
+  data.phone = "+91" + phoneInput.value;
   try {
     const response = await fetch("/api/enquiries", {
       method: "POST",

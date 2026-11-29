@@ -58,3 +58,35 @@ button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}a:focus-v
     transform: scale(1.4);
     display: block;
 }
+
+
+/* India phone country code and field validation */
+.phone-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #cbd2c9;
+}
+.phone-input-wrap:focus-within {
+  border-color: var(--green);
+}
+.phone-input-wrap .country-code {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--green);
+  white-space: nowrap;
+}
+.enquiry-form .phone-input-wrap input {
+  border-bottom: 0;
+  min-width: 0;
+}
+.enquiry-form .field-error {
+  display: block;
+  min-height: 15px;
+  margin-top: 4px;
+  color: #a23b32;
+  font-size: 11px;
+}
+.enquiry-form input[aria-invalid="true"] {
+  border-color: #a23b32;
+}
