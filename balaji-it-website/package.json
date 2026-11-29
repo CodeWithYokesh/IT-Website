@@ -1,0 +1,17 @@
+{
+  "name": "balaji-it-premium-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium responsive website for Balaji IT & Training Solution",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
+  }
+}
