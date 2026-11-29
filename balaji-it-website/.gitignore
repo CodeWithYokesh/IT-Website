@@ -1,0 +1,8 @@
+﻿node_modules/
+.venv/
+.env
+.env.*
+!.env.example
+enquiries.sqlite
+enquiries.sqlite-shm
+enquiries.sqlite-wal
